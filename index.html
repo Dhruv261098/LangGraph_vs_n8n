@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangGraph vs. N8N: The Decision Deck</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Chosen Palette: "Warm Neutral Professional" 
+         Background: Neutral-50 (Warm White)
+         Primary Text: Slate-800
+         Accents: Blue-600 (Tech/Trust), Amber-500 (Caution/Highlight), Emerald-600 (Success/Go)
+    -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fafaf9; /* neutral-50 */
+            color: #1e293b; /* slate-800 */
+        }
+
+        /* Chart Container Styling - MANDATORY REQUIREMENT */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        /* Custom Scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .transition-all-300 {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Application Structure Plan: 
+         1. Hero Section: Immediate, simple definition of the two contenders.
+         2. The "30-Second Verdict": High-level summary for busy decision makers.
+         3. Interactive Attribute Radar: Visual comparison of "Soft Skills" (Speed, Power, Ease).
+         4. The Comparison Grid: Detailed breakdown of features in plain English.
+         5. The "Why" Story: Accordion history context.
+         6. The Decision Wizard: A Yes/No functional quiz that outputs a recommendation.
+         7. Pros & Cons Deep Dive: Toggleable cards.
+    -->
+
+    <!-- Visualization & Content Choices:
+         - Radar Chart: Best for comparing multi-variable strengths (Flexibility vs Ease vs Speed).
+         - Interactive Quiz: Best for "Decision Support" - guides user based on their specific constraints.
+         - Grid/Cards: For text-heavy comparisons to maintain readability.
+         - NO SVG/Mermaid: Used Chart.js and unicode icons as requested.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- HERO HEADER -->
+    <header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tight text-slate-800">
+                <span class="text-blue-600">Decision</span>Deck: LangGraph vs. N8N
+            </h1>
+            <div class="text-xs font-medium bg-stone-100 px-3 py-1 rounded-full text-stone-500">
+                Data Context: Late 2025
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl mx-auto px-4 py-8 space-y-12">
+
+        <!-- SECTION 1: THE CORE CONCEPTS -->
+        <section id="concepts">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-4">The Simple Explanation</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    Before we dive deep, here is the fundamental difference. One is for building <strong>custom brains</strong>, the other is for building <strong>assembly lines</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- LangGraph Card -->
+                <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm card-hover transition-all-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center text-2xl mr-4">🦜</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">LangGraph</h3>
+                            <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Code-First Framework</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        <strong>The "Architect's Blueprint."</strong> This is a code library (Python/JS) for software engineers. It is designed to build complex AI agents that need to "think," remember past interactions, and loop back to fix their own mistakes.
+                    </p>
+                    <div class="bg-stone-50 p-4 rounded-lg text-sm">
+                        <p class="font-semibold mb-1">Use this when:</p>
+                        <p class="text-slate-600">You are building a custom AI product (like a Customer Support Bot) that needs total control over logic and memory.</p>
+                    </div>
+                </div>
+
+                <!-- N8N Card -->
+                <div class="bg-white rounded-xl border border-stone-200 p-6 shadow-sm card-hover transition-all-300">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center text-2xl mr-4">⚡</div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-800">n8n</h3>
+                            <span class="text-xs font-bold uppercase tracking-wider text-pink-600">Workflow Automation</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        <strong>The "Digital Glue."</strong> This is a visual tool (nodes and wires) for connecting apps. It excels at moving data from Point A to Point B. It has added AI features recently, but its heart is automation.
+                    </p>
+                    <div class="bg-stone-50 p-4 rounded-lg text-sm">
+                        <p class="font-semibold mb-1">Use this when:</p>
+                        <p class="text-slate-600">You want to connect Google Sheets to Slack to OpenAI quickly without writing server code. Speed is priority.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE DECISION WIZARD -->
+        <section id="wizard" class="bg-slate-900 rounded-2xl p-8 text-white shadow-xl">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-2xl font-bold mb-2 text-center text-blue-200">The 10-Second Decision Wizard</h2>
+                <p class="text-slate-300 text-center mb-8 text-sm">Answer 3 questions to get an immediate recommendation.</p>
+
+                <div id="quiz-container" class="bg-slate-800 p-6 rounded-xl border border-slate-700 min-h-[200px] flex flex-col justify-center items-center text-center">
+                    <!-- Dynamic Content Loaded via JS -->
+                    <h3 id="quiz-question" class="text-xl font-semibold mb-8">Do you know how to write code (Python or JavaScript)?</h3>
+                    <div id="quiz-options" class="flex gap-4">
+                        <button onclick="handleQuiz('yes')" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 rounded-lg font-medium transition-colors">Yes, I code</button>
+                        <button onclick="handleQuiz('no')" class="px-6 py-3 bg-slate-600 hover:bg-slate-500 rounded-lg font-medium transition-colors">No / Prefer not to</button>
+                    </div>
+                </div>
+                
+                <div id="quiz-result" class="hidden mt-6 p-6 bg-emerald-900/50 border border-emerald-500/30 rounded-xl text-center animate-fade-in">
+                    <h3 class="text-2xl font-bold text-emerald-300 mb-2" id="result-title">Recommendation</h3>
+                    <p class="text-emerald-100" id="result-desc">Explanation goes here.</p>
+                    <button onclick="resetQuiz()" class="mt-4 text-xs text-slate-400 hover:text-white underline">Start Over</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: VISUAL ATTRIBUTE BATTLE -->
+        <section id="visuals">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-slate-800">The Power vs. Speed Trade-off</h2>
+                <p class="text-slate-600 mt-2">
+                    This chart shows where each tool spends its "energy points." Notice how they are almost opposites.
+                </p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm">
+                <!-- CHART CONTAINER -->
+                <div class="chart-container">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4 text-center text-sm">
+                    <div class="p-3 bg-stone-50 rounded">
+                        <span class="block font-bold text-slate-700">Ease of Use</span>
+                        <span class="text-slate-500">How fast can a beginner start?</span>
+                    </div>
+                    <div class="p-3 bg-stone-50 rounded">
+                        <span class="block font-bold text-slate-700">Control</span>
+                        <span class="text-slate-500">Can you tweak every tiny detail?</span>
+                    </div>
+                    <div class="p-3 bg-stone-50 rounded">
+                        <span class="block font-bold text-slate-700">Integrations</span>
+                        <span class="text-slate-500">Pre-built connections (Gmail, Slack, etc).</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DEEP DIVE COMPARISON (Plain English) -->
+        <section id="deep-dive">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Detailed Comparison</h2>
+            
+            <div class="overflow-hidden rounded-xl border border-stone-200">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-stone-100 text-slate-700 font-bold uppercase tracking-wide">
+                        <tr>
+                            <th class="p-4 w-1/4">Feature</th>
+                            <th class="p-4 w-1/3 text-orange-700">LangGraph 🦜</th>
+                            <th class="p-4 w-1/3 text-pink-700">n8n ⚡</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-stone-200 bg-white">
+                        <tr class="hover:bg-stone-50 transition-colors">
+                            <td class="p-4 font-semibold text-slate-800">Core Philosophy</td>
+                            <td class="p-4 text-slate-600">
+                                <strong>Agentic.</strong> Focus is on making an AI "brain" that can loop, retry, and manage state over time.
+                            </td>
+                            <td class="p-4 text-slate-600">
+                                <strong>Pipeline.</strong> Focus is on a linear flow: Trigger -> Action -> Action -> Result.
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-stone-50 transition-colors">
+                            <td class="p-4 font-semibold text-slate-800">Who is it for?</td>
+                            <td class="p-4 text-slate-600">
+                                Software Engineers, Python/JS Developers, AI Researchers.
+                            </td>
+                            <td class="p-4 text-slate-600">
+                                IT Ops, Marketing Tech, No-Code Devs, Business Analysts.
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-stone-50 transition-colors">
+                            <td class="p-4 font-semibold text-slate-800">"Memory" (State)</td>
+                            <td class="p-4 text-slate-600">
+                                <span class="text-emerald-600 font-bold">Excellent.</span> Built-in ability to remember long conversation history and specific variables across steps.
+                            </td>
+                            <td class="p-4 text-slate-600">
+                                <span class="text-amber-600 font-bold">Basic.</span> Good at passing data from step A to B, but harder to maintain a "conversation memory."
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-stone-50 transition-colors">
+                            <td class="p-4 font-semibold text-slate-800">Loops & Complexity</td>
+                            <td class="p-4 text-slate-600">
+                                Can handle complex logic: "If X fails, go back to step 2, try 3 times, then ask user."
+                            </td>
+                            <td class="p-4 text-slate-600">
+                                mostly linear. Loops exist but are clunky for complex AI reasoning.
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-stone-50 transition-colors">
+                            <td class="p-4 font-semibold text-slate-800">Integrations</td>
+                            <td class="p-4 text-slate-600">
+                                Manual. You write the code to call an API.
+                            </td>
+                            <td class="p-4 text-slate-600">
+                                <span class="text-emerald-600 font-bold">Massive.</span> 1000+ pre-built nodes (Gmail, Notion, Slack, Airtable) ready to drag and drop.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECTION 5: ORIGIN STORIES (Why do they exist?) -->
+        <section id="history" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+                <h3 class="font-bold text-lg mb-3 flex items-center">
+                    <span class="bg-pink-100 text-pink-700 w-6 h-6 rounded-full inline-flex items-center justify-center mr-2 text-xs">1</span>
+                    Why was n8n invented?
+                </h3>
+                <div class="bg-white p-5 rounded-lg border border-stone-200 text-slate-600 text-sm leading-6">
+                    <p class="mb-2"><strong>The Problem:</strong> People were tired of doing repetitive tasks (like copying data from a form to a database) but Zapier was too expensive and limited, and writing custom scripts took too long.</p>
+                    <p><strong>The Solution:</strong> n8n created a "fair-code" tool that is visual (easy) but self-hostable (private/cheap). It was built to <strong>automate boring work</strong>.</p>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-bold text-lg mb-3 flex items-center">
+                    <span class="bg-orange-100 text-orange-700 w-6 h-6 rounded-full inline-flex items-center justify-center mr-2 text-xs">2</span>
+                    Why was LangGraph invented?
+                </h3>
+                <div class="bg-white p-5 rounded-lg border border-stone-200 text-slate-600 text-sm leading-6">
+                    <p class="mb-2"><strong>The Problem:</strong> When LLMs (like GPT-4) came out, developers tried to build apps. Simple chains (Step A -> Step B) worked, but building an agent that could "think, correct itself, and loop" was incredibly hard to code.</p>
+                    <p><strong>The Solution:</strong> LangChain created LangGraph to provide a <strong>structure for loops and memory</strong>. It was built to <strong>orchestrate intelligent agents</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: PROS & CONS TOGGLE -->
+        <section id="pros-cons">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Pros & Cons Cheat Sheet</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- LangGraph -->
+                <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
+                    <div class="bg-orange-50 p-4 border-b border-orange-100">
+                        <h3 class="font-bold text-orange-900">LangGraph</h3>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase mb-2">The Good</h4>
+                        <ul class="space-y-2 mb-4">
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-emerald-500">✅</span> Total control over the AI's "thought process."
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-emerald-500">✅</span> Best-in-class for managing memory/state.
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-emerald-500">✅</span> Free/Open Source (you just pay for hosting).
+                            </li>
+                        </ul>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase mb-2">The Bad</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-red-500">❌</span> Steep learning curve (Requires coding skills).
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-red-500">❌</span> No UI by default (you build the frontend yourself).
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-red-500">❌</span> You have to build integrations manually.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- n8n -->
+                <div class="border border-stone-200 rounded-xl overflow-hidden bg-white">
+                    <div class="bg-pink-50 p-4 border-b border-pink-100">
+                        <h3 class="font-bold text-pink-900">n8n</h3>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase mb-2">The Good</h4>
+                        <ul class="space-y-2 mb-4">
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-emerald-500">✅</span> Extremely fast to prototype (Drag & Drop).
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-emerald-500">✅</span> Thousands of pre-built app integrations.
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-emerald-500">✅</span> Visual debugging (see the data flow).
+                            </li>
+                        </ul>
+                        <h4 class="text-xs font-bold text-slate-400 uppercase mb-2">The Bad</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-red-500">❌</span> Complex "agentic loops" can get messy quickly.
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-red-500">❌</span> Harder to version control (it's a JSON blob, not code files).
+                            </li>
+                            <li class="flex items-start text-sm text-slate-700">
+                                <span class="mr-2 text-red-500">❌</span> Cost can scale up if using their hosted cloud.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-stone-100 py-8 border-t border-stone-200 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center text-slate-500 text-sm">
+            <p class="mb-2 font-semibold">Summary Statement</p>
+            <p>
+                Use <strong>LangGraph</strong> if you are a developer building a complex AI product.<br>
+                Use <strong>n8n</strong> if you need to automate workflows and connect apps quickly.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. QUIZ LOGIC ---
+        const quizContainer = document.getElementById('quiz-container');
+        const questionEl = document.getElementById('quiz-question');
+        const optionsEl = document.getElementById('quiz-options');
+        const resultEl = document.getElementById('quiz-result');
+        const resultTitle = document.getElementById('result-title');
+        const resultDesc = document.getElementById('result-desc');
+
+        // State for quiz
+        let step = 0;
+        let isCoder = false;
+
+        function handleQuiz(answer) {
+            if (step === 0) {
+                // Question 1: Do you code?
+                if (answer === 'yes') {
+                    isCoder = true;
+                    // Next question for coders
+                    step = 1;
+                    questionEl.textContent = "Are you building a complex AI that needs to 'remember' and loop back?";
+                    optionsEl.innerHTML = `
+                        <button onclick="handleQuiz('complex')" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-medium">Yes, complex Agent</button>
+                        <button onclick="handleQuiz('simple')" class="px-6 py-3 bg-slate-600 hover:bg-slate-500 text-white rounded-lg font-medium">No, simple connections</button>
+                    `;
+                } else {
+                    // Non-coders go straight to n8n
+                    showResult('n8n');
+                }
+            } else if (step === 1) {
+                // Question 2 (For Coders)
+                if (answer === 'complex') {
+                    showResult('LangGraph');
+                } else {
+                    showResult('n8n_coder'); // Coder, but simple task -> n8n is still better for speed
+                }
+            }
+        }
+
+        function showResult(winner) {
+            quizContainer.classList.add('hidden');
+            resultEl.classList.remove('hidden');
+            resultEl.classList.add('flex', 'flex-col', 'items-center');
+
+            if (winner === 'LangGraph') {
+                resultTitle.textContent = "Winner: LangGraph 🦜";
+                resultDesc.innerHTML = "Since you can code and need complex, stateful AI agents with memory, <strong>LangGraph</strong> is the correct tool. It gives you the control you need.";
+            } else if (winner === 'n8n') {
+                resultTitle.textContent = "Winner: n8n ⚡";
+                resultDesc.innerHTML = "Without coding knowledge, LangGraph will be a major barrier. <strong>n8n</strong> is powerful, visual, and can handle AI tasks. Start here.";
+            } else if (winner === 'n8n_coder') {
+                resultTitle.textContent = "Winner: n8n ⚡";
+                resultDesc.innerHTML = "Even though you <em>can</em> code, if your task is just connecting apps or simple automation, <strong>n8n</strong> will save you hours of boilerplate work. Don't reinvent the wheel.";
+            }
+        }
+
+        function resetQuiz() {
+            step = 0;
+            isCoder = false;
+            resultEl.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+            questionEl.textContent = "Do you know how to write code (Python or JavaScript)?";
+            optionsEl.innerHTML = `
+                <button onclick="handleQuiz('yes')" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-lg font-medium transition-colors">Yes, I code</button>
+                <button onclick="handleQuiz('no')" class="px-6 py-3 bg-slate-600 hover:bg-slate-500 text-white rounded-lg font-medium transition-colors">No / Prefer not to</button>
+            `;
+        }
+
+        // --- 2. CHART LOGIC (Chart.js) ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            
+            // Data reflecting the "Late 2025" landscape
+            // n8n: High Ease of Use, High Speed, High Integrations, Medium Control
+            // LangGraph: Low Ease, Low Speed (to start), Low Integrations (built-in), High Control, High Complexity Handling
+            
+            const data = {
+                labels: ['Ease of Use', 'Speed to Prototype', 'Pre-built Integrations', 'Visual Clarity', 'Granular Control', 'AI Memory/State'],
+                datasets: [
+                    {
+                        label: 'n8n',
+                        data: [9, 9, 10, 9, 5, 4],
+                        fill: true,
+                        backgroundColor: 'rgba(236, 72, 153, 0.2)', // Pink-500 low opacity
+                        borderColor: 'rgb(236, 72, 153)',
+                        pointBackgroundColor: 'rgb(236, 72, 153)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(236, 72, 153)'
+                    },
+                    {
+                        label: 'LangGraph',
+                        data: [2, 3, 2, 4, 10, 10], // High Control, High Memory
+                        fill: true,
+                        backgroundColor: 'rgba(234, 88, 12, 0.2)', // Orange-600 low opacity
+                        borderColor: 'rgb(234, 88, 12)',
+                        pointBackgroundColor: 'rgb(234, 88, 12)',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: 'rgb(234, 88, 12)'
+                    }
+                ]
+            };
+
+            const config = {
+                type: 'radar',
+                data: data,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: {
+                            borderWidth: 3
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: true,
+                                color: '#e5e7eb'
+                            },
+                            grid: {
+                                color: '#e5e7eb'
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            ticks: {
+                                display: false // Hide numbers for cleaner look
+                            },
+                            pointLabels: {
+                                font: {
+                                    size: 12,
+                                    family: "'Inter', sans-serif",
+                                    weight: '600'
+                                },
+                                color: '#475569'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                            titleFont: { family: "'Inter', sans-serif" },
+                            bodyFont: { family: "'Inter', sans-serif" },
+                            padding: 10,
+                            cornerRadius: 8
+                        }
+                    }
+                }
+            };
+
+            new Chart(ctx, config);
+        });
+    </script>
+</body>
+</html>
